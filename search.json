@@ -350,6 +350,116 @@
     ]
   },
   {
+    "objectID": "einheiten/07-genauigkeitsanalyse.html",
+    "href": "einheiten/07-genauigkeitsanalyse.html",
+    "title": "7  Genauigkeitsanalyse",
+    "section": "",
+    "text": "7.1 Stichprobe erzeugen\nBeim Accuracy Assessment wird die Klassifikation aus Einheit 6 mit unabhängigen Referenzflächen verglichen. Die Prüfflächen dürfen deshalb nicht aus den Trainingsdaten übernommen werden. In SCP werden zunächst zufällige, nach Kartenklassen geschichtete Punkte erzeugt. In QGIS werden daraus 10 × 10 m große Pixelpolygone, die anschließend anhand eines Orthophotos oder anderer unabhängiger Informationen interpretiert werden.\nÖffnen Sie das QGIS-Projekt aus Einheit 6 und speichern Sie es als einheit_7.qgz. Laden Sie die finale Klassifikation 04_ergebnisse/S2_20250614/rf_classification_sieve.tif sowie DOP20-WMS und die Sentinel-2-Szene vom 14. Juni 2025.",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Genauigkeitsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/07-genauigkeitsanalyse.html#stichprobe-erzeugen",
+    "href": "einheiten/07-genauigkeitsanalyse.html#stichprobe-erzeugen",
+    "title": "7  Genauigkeitsanalyse",
+    "section": "",
+    "text": "7.1.1 Klassifikation als Band Set aktivieren\n\nÖffnen Sie SCP &gt; Band set.\nAktivieren Sie das in Einheit 6 angelegte Band Set mit rf_classification_sieve.tif.\n\n\n\n7.1.2 Geschichtete Zufallspunkte erstellen\n\nÖffnen Sie SCP &gt; Basic tools &gt; Multiple ROI Creation.\nTragen Sie unter Number of points den Wert 20 ein.\nAktivieren Sie stratified for the values.\nWählen Sie das Band Set, dessen erstes Band das Klassifikationsraster enthält.\nGeben Sie für Nadelwald den Ausdruck raster == 1 ein und klicken Sie auf Create points.\nWiederholen Sie den Vorgang nacheinander mit raster == 2, raster == 3, raster == 4, raster == 5 und raster == 6. Am Ende müssen 6 Klassen × 20 Punkte, also insgesamt 120 Punkte, vorliegen.\n\n\n\n\n\n\n\nAbbildung 7.2: Punktliste in Multiple ROI Creation mit der Schaltfläche zum Export als Textdatei.\n\n\n\n\n\n7.1.3 Punktliste exportieren\n\nKlicken Sie rechts neben der Tabelle auf den roten Pfeil Export the point list to text file.\nSpeichern Sie die Datei als 04_ergebnisse/S2_20250614/ground-truth-points.csv.\n\n\n\n7.1.4 Punktdatei in QGIS laden\n\nÖffnen Sie Layer &gt; Add Layer &gt; Add Delimited Text Layer….\nWählen Sie ground-truth-points.csv. Aktivieren Sie unter File Format &gt; Custom delimiters nur Semicolon (Semikolon, ;). Prüfen Sie in der Vorschau, ob X und Y in getrennten Spalten stehen.\nWählen Sie unter Geometry definition die Option Point coordinates.\nLegen Sie X als X field und Y als Y field fest.\nWählen Sie das Koordinatenreferenzsystem des Klassifikationsrasters.\nFügen Sie die Datei hinzu und kontrollieren Sie, ob die Punkte korrekt über der Klassifikation liegen.\nKlicken Sie mit der rechten Maustaste auf den Punktlayer und wählen Sie Export &gt; Save Features As….\nSpeichern Sie ihn permanent im Format GeoPackage als 04_ergebnisse/S2_20250614/ground-truth.gpkg. Wählen Sie im Exportdialog unter CRS das Koordinatenreferenzsystem des Klassifikationsrasters.\n\n\n\n\n\n\n\nAbbildung 7.3: Einlesen der Punktdatei über Add Delimited Text Layer mit Semicolon als Trennzeichen.\n\n\n\n\n\n7.1.5 Punkte in Pixelpolygone umwandeln\n\nÖffnen Sie Processing &gt; Toolbox und suchen Sie nach Rectangles, ovals, diamonds unter Vector geometry.\nWählen Sie ground-truth als Input layer.\nStellen Sie Shape auf Rectangle, Width und Height jeweils auf 10 sowie Rotation auf 0.\nSpeichern Sie das Ergebnis als 04_ergebnisse/S2_20250614/ground-truth_polygons.gpkg. Die Polygone übernehmen das Koordinatenreferenzsystem des Punktlayers und liegen damit im selben System wie das Klassifikationsraster.\n\nJedes Polygon repräsentiert damit genau ein 10 × 10 m großes Rasterpixel.",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Genauigkeitsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/07-genauigkeitsanalyse.html#referenzklassen-bestimmen",
+    "href": "einheiten/07-genauigkeitsanalyse.html#referenzklassen-bestimmen",
+    "title": "7  Genauigkeitsanalyse",
+    "section": "7.2 Referenzklassen bestimmen",
+    "text": "7.2 Referenzklassen bestimmen\n\nÖffnen Sie die Attributtabelle von ground-truth_polygons und starten Sie den Bearbeitungsmodus.\nErstellen Sie ein neues Integer-Feld mit dem Namen ref_class.\nBlenden Sie die Klassifikation aus. Die Referenzklasse wird unabhängig von der vorhergesagten Klasse der Klassifikation bestimmt.\nBestimmen Sie für jedes Polygon die tatsächliche Klasse anhand des DOP-WMS und gegebenenfalls Ihrer Ortskenntnis.\nTragen Sie in ref_class die passende Klassen-ID ein:\n1 = Nadelwald\n2 = Laubwald\n3 = sonstige Vegetation\n4 = offene Böden\n5 = Siedlungsfläche\n6 = Wasser\nWiederholen Sie die Interpretation für alle 120 Polygone und speichern Sie die Änderungen.\n\n\n\n\n\n\n\nHinweisCheckpoint\n\n\n\n\n\n\n\n\nOrthophoto: © GDI-Th\nDie Straße ist 5 m breit. Welche Bodenbedeckungsklasse würden Sie für diesen Referenzpunkt in der Attributtabelle eintragen?",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Genauigkeitsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/07-genauigkeitsanalyse.html#accuracy-assessment-ausführen",
+    "href": "einheiten/07-genauigkeitsanalyse.html#accuracy-assessment-ausführen",
+    "title": "7  Genauigkeitsanalyse",
+    "section": "7.3 Accuracy Assessment ausführen",
+    "text": "7.3 Accuracy Assessment ausführen\n\nBlenden Sie die Klassifikation wieder ein.\nÖffnen Sie SCP &gt; Postprocessing &gt; Accuracy.\nWählen Sie unter Select the classification to assess die Datei rf_classification_sieve.tif.\nWählen Sie unter Select the reference vector or raster den Vektorlayer ground-truth_polygons.gpkg.\nWählen Sie unter Vector field das Feld ref_class.\nAktivieren Sie Use value as NoData mit dem Wert 0, falls 0 nur den Hintergrund bezeichnet.\nKlicken Sie auf RUN und speichern Sie die Ausgabe als 04_ergebnisse/S2_20250614/validierung/accuracy_rf.tif. Prüfen Sie in den Layereigenschaften des Fehlerrasters, ob sein Koordinatenreferenzsystem mit dem Klassifikationsraster übereinstimmt.\n\nSCP lädt das Fehlerraster in QGIS und erzeugt daneben eine gleichnamige tabulatorgetrennte CSV-Datei. Im Fehlerraster steht jeder Wert für eine bestimmte Kombination aus Karten- und Referenzklasse. Die Zuordnung ist in der Spalte ErrorMatrixCode der Ausgabedatei dokumentiert.",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Genauigkeitsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/07-genauigkeitsanalyse.html#ergebnisse-einordnen",
+    "href": "einheiten/07-genauigkeitsanalyse.html#ergebnisse-einordnen",
+    "title": "7  Genauigkeitsanalyse",
+    "section": "7.4 Ergebnisse einordnen",
+    "text": "7.4 Ergebnisse einordnen\nVerwenden Sie für diese Übung die ungegewichtete ERROR MATRIX [Pixel count]. In der SCP-Matrix stehen die Zeilen für die Klassifikation und die Spalten für die Referenz.\n\nGesamtgenauigkeit: Summe der Diagonale geteilt durch die Gesamtzahl der Stichproben.\nNutzergenauigkeit: Diagonalwert geteilt durch die jeweilige Zeilensumme.\nProduzentengenauigkeit: Diagonalwert geteilt durch die jeweilige Spaltensumme.\nKappa: ergänzende Übereinstimmungskennzahl, die nicht allein über die Verwendbarkeit der Karte entscheidet.\n\nPrüfen Sie zuerst die Genauigkeiten der einzelnen Klassen und danach die Gesamtgenauigkeit. Eine hohe Gesamtgenauigkeit kann eine schwache, aber für die Fragestellung wichtige Klasse verdecken.\n\n\n\n\n\n\nHinweisCheckpoint\n\n\n\nWürden Sie der Klassifikation vertrauen? Ordnen Sie die Genauigkeitsmaße ein.\n\n\n\n\n\n\n\n\nAbbildung 7.4: Fehlermatrix der Landbedeckungsklassifikation mit Nutzer- und Produzentengenauigkeiten.",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Genauigkeitsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/08-veraenderungsanalyse.html",
+    "href": "einheiten/08-veraenderungsanalyse.html",
+    "title": "8  Veränderungsanalyse",
+    "section": "",
+    "text": "8.1 Zwei Klassifikationen vergleichen\nIn dieser Einheit werden zwei Klassifikationen von 2025 (Referenz) und 2026 verglichen. Beide Karten verwenden dasselbe Klassenschema wie in Einheit 6.\nÖffnen Sie QGIS und speichern Sie das Projekt als einheit_8.qgz. Laden Sie:",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Veränderungsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/08-veraenderungsanalyse.html#zwei-klassifikationen-vergleichen",
+    "href": "einheiten/08-veraenderungsanalyse.html#zwei-klassifikationen-vergleichen",
+    "title": "8  Veränderungsanalyse",
+    "section": "",
+    "text": "04_ergebnisse/S2_20250614/rf_classification_sieve.tif als Klassifikation von 2025,\n04_ergebnisse/S2_20260619/rf_classification_sieve.tif als aktuelle Klassifikation.",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Veränderungsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/08-veraenderungsanalyse.html#cross-classification-ausführen-und-matrix-öffnen",
+    "href": "einheiten/08-veraenderungsanalyse.html#cross-classification-ausführen-und-matrix-öffnen",
+    "title": "8  Veränderungsanalyse",
+    "section": "8.2 Cross classification ausführen und Matrix öffnen",
+    "text": "8.2 Cross classification ausführen und Matrix öffnen\n\nÖffnen Sie SCP &gt; Postprocessing &gt; Cross classification.\nWählen Sie unter Select the classification die aktuelle Klassifikation.\nAktivieren Sie Use value as NoData mit 0, falls 0 den Hintergrund bezeichnet.\nWählen Sie unter Select the reference vector or raster die Klassifikation von 2025.\nLassen Sie Vector field leer, da die Referenz ebenfalls ein Raster ist.\nDeaktivieren Sie Calculate linear regression. Die Klassenwerte sind Kategorien und keine kontinuierlichen Messwerte.\nKlicken Sie auf RUN und speichern Sie die Ausgabe als 04_ergebnisse/veraenderung/cross_2025_aktuell.tif.\nWarten Sie, bis SCP das Cross-Raster in QGIS geladen hat.\nÖffnen Sie im SCP-Fenster den Tab Output. Dort wird die berechnete Veränderungsmatrix unmittelbar nach dem Lauf angezeigt.\nÖffnen Sie zusätzlich im Ausgabeordner die Datei cross_2025_aktuell.csv. Sie trägt denselben Namen wie das Cross-Raster und enthält die Matrix als tabulatorgetrennte Tabelle.\n\n\n\n\n\n\n\nAbbildung 8.1: Einstellungen für die Cross Classification zweier Klassifikationsraster in SCP.\n\n\n\nDie Veränderungsmatrix erscheint nicht als eigener Layer im Layers Panel. Sie steht im SCP-Tab Output und in der CSV-Datei. Das Cross-Raster ist eine zweite, räumliche Ausgabe: Jeder Rasterwert steht für genau eine Kombination aus alter und aktueller Klasse. Die Verbindung zwischen Tabelle und Raster wird über RasterValue hergestellt.",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Veränderungsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/08-veraenderungsanalyse.html#cross-raster-darstellen-und-interpretieren",
+    "href": "einheiten/08-veraenderungsanalyse.html#cross-raster-darstellen-und-interpretieren",
+    "title": "8  Veränderungsanalyse",
+    "section": "8.3 Cross-Raster darstellen und interpretieren",
+    "text": "8.3 Cross-Raster darstellen und interpretieren\n\n\nRohwerte\n\n\nCross-Raster\n\n\n\nDie obigen beiden Darstellungen zeigen dasselbe Ergebnis. Jede Zeile der SCP-Ausgabe beschreibt eine Kombination aus Reference und Classification. Der zugehörige RasterValue kennzeichnet diese Kombination mit einer Zahl zwischen 1 und 32 im Cross-Raster. Die Farben sind willkürlich gewählt und dienen zunächst nur dazu, die Rasterwerte räumlich voneinander zu unterscheiden.\n\nÖffnen Sie mit Rechtsklick auf cross_2025_aktuell.tif Properties &gt; Symbology.\nWählen Sie Paletted/Unique values und klicken Sie auf Classify.\nLesen Sie zu jedem Rasterwert den passenden RasterValue aus der CSV-Datei ab.\nBeschriften Sie wichtige Übergänge nach dem Muster Nadelwald &gt; sonstige Vegetation.\nStellen Sie unveränderte Kombinationen neutral oder transparent dar.\nVerwenden Sie auffällige Farben nur für jene Übergänge, die im Gelände geprüft werden sollen.\nVergleichen Sie die Übergangsflächen mit beiden Ausgangsklassifikationen und einem Orthophoto.",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Veränderungsanalyse</span>"
+    ]
+  },
+  {
+    "objectID": "einheiten/08-veraenderungsanalyse.html#veränderungsmatrix",
+    "href": "einheiten/08-veraenderungsanalyse.html#veränderungsmatrix",
+    "title": "8  Veränderungsanalyse",
+    "section": "8.4 Veränderungsmatrix",
+    "text": "8.4 Veränderungsmatrix\nIn der Einstellung aus Abschnitt 8.4 ist die Klassifikation von 2025 die Reference und damit der Ausgangszustand. Die aktuelle Klassifikation steht unter Classification und ist der Zielzustand. In Abbildung 8.2 steht deshalb die Referenzklasse von 2025 auf der y-Achse und die aktuell klassifizierte Klasse auf der x-Achse.\nDie in Abschnitt 8.5 gezeigten Rohwerte enthalten mit PixelSum die Anzahl der Pixel und mit Area [metre^2] die zugehörige Fläche. Zur besseren Übersicht wurden die Werte für Abbildung 8.2 zeilenweise in Prozent umgerechnet und grafisch dargestellt.\n\n\n\n\n\n\nAbbildung 8.2: Aus den SCP-Rohwerten abgeleitete Veränderungsmatrix. Die Zeilen zeigen die Referenzklassen von 2025, die Spalten die aktuell klassifizierten Klassen. Jede Zelle gibt an, welcher prozentuale Anteil einer Referenzklasse heute der jeweiligen Spaltenklasse zugeordnet wird. Werte auf der Diagonale stehen für unveränderte Zuordnungen; Werte außerhalb der Diagonale weisen auf Veränderungen oder Unterschiede zwischen den Klassifikationen hin. Die roten Rahmen markieren ausgewählte Klassenwechsel.\n\n\n\nLesen Sie jede Zelle von der Zeile zur Spalte: 89,0 % in der Zeile Nadelwald und der Spalte Nadelwald sind unverändert. 14,9 % in der Zeile Laubwald und der Spalte Nadelwald wurden 2025 als Laubwald referenziert und aktuell als Nadelwald klassifiziert. 25,6 % in der Zeile sonstige Vegetation und der Spalte offene Böden beschreiben entsprechend diesen Klassenwechsel. Die Prozentwerte beziehen sich jeweils auf die Referenzklasse einer Zeile.\n\nGleiche Klassenwerte in beiden Jahren bilden die Diagonale der Matrix. Diese Flächen gelten als unverändert.\nWerte außerhalb der Diagonale beschreiben einen Klassenwechsel.\n\nFür die forstliche Betrachtung sind unter anderem folgende Übergänge interessant:\n\n\n\n\n\n\n\n\nVon 2025\nZu aktuell\nErste Einordnung\n\n\n\n\nNadelwald\nsonstige Vegetation\nmöglicher Verlust geschlossener Waldfläche\n\n\nLaubwald\nsonstige Vegetation\nmöglicher Verlust geschlossener Waldfläche\n\n\nsonstige Vegetation\nNadelwald\nmögliche Entwicklung oder Aufforstung\n\n\nsonstige Vegetation\nLaubwald\nmögliche Entwicklung oder Aufforstung\n\n\nNadelwald\nLaubwald\nBestandesänderung oder Klassifikationsunterschied\n\n\nLaubwald\nNadelwald\nBestandesänderung oder Klassifikationsunterschied\n\n\n\n\n\n\n\n\n\nHinweisCheckpoint\n\n\n\nEine größere Fläche wechselt innerhalb kurzer Zeit von Nadelwald zu Laubwald. Welche Erklärung fällt Ihnen dazu ein?",
+    "crumbs": [
+      "Waldflächen kartieren und Veränderungen erfassen",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Veränderungsanalyse</span>"
+    ]
+  },
+  {
     "objectID": "einheiten/glossar.html",
     "href": "einheiten/glossar.html",
     "title": "Glossar",
