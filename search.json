@@ -409,7 +409,7 @@
     "href": "einheiten/08-veraenderungsanalyse.html",
     "title": "8  Veränderungsanalyse",
     "section": "",
-    "text": "8.1 Zwei Klassifikationen vergleichen\nIn dieser Einheit werden zwei Klassifikationen von 2025 (Referenz) und 2026 verglichen. Beide Karten verwenden dasselbe Klassenschema wie in Einheit 6.\nÖffnen Sie QGIS und speichern Sie das Projekt als einheit_8.qgz. Laden Sie:",
+    "text": "8.1 Zwei Klassifikationen vergleichen\nIn dieser Einheit werden zwei Klassifikationen von 2025 (Referenz) und 2026 verglichen. Beide Karten verwenden dasselbe Klassenschema wie in Einheit 6.\nÖffnen Sie QGIS und speichern Sie das Projekt als einheit_8.qgz. Laden Sie:\nFalls SCP die Dateien als sieve_rf_classification.tif ausgegeben hat, verwenden Sie diese Dateien aus den jeweiligen Jahresordnern.",
     "crumbs": [
       "Waldflächen kartieren und Veränderungen erfassen",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Veränderungsanalyse</span>"
@@ -420,7 +420,7 @@
     "href": "einheiten/08-veraenderungsanalyse.html#zwei-klassifikationen-vergleichen",
     "title": "8  Veränderungsanalyse",
     "section": "",
-    "text": "04_ergebnisse/S2_20250614/rf_classification_sieve.tif als Klassifikation von 2025,\n04_ergebnisse/S2_20260619/rf_classification_sieve.tif als aktuelle Klassifikation.",
+    "text": "HinweisVoraussetzung für den Vergleich\n\n\n\nErstellen Sie zunächst auch für die Sentinel-2-Szene vom 19. Juni 2026 eine Landbedeckungsklassifikation. Laden Sie die Szene wie in Einheit 2 herunter und bereiten Sie die Bänder für denselben Untersuchungsraum wie in Einheit 3 auf. Erfassen Sie Trainingsflächen in der 2026er Szene, klassifizieren Sie sie mit Random Forest und bearbeiten Sie das Ergebnis mit Sieve nach (siehe Einheit 6). Verwenden Sie für beide Jahre dieselben Klassen-IDs (1–6) und ein deckungsgleiches 10-m-Pixelraster.\n\n\n\n\n04_ergebnisse/S2_20250614/rf_classification_sieve.tif als Klassifikation von 2025,\n04_ergebnisse/S2_20260619/rf_classification_sieve.tif als aktuelle Klassifikation.",
     "crumbs": [
       "Waldflächen kartieren und Veränderungen erfassen",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Veränderungsanalyse</span>"
